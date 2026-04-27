@@ -9,7 +9,6 @@
             text-align: center;
             margin-top: 30px;
         }
-
         .calc-box {
             background-color: white;
             border: 2px solid #28a745;
@@ -19,12 +18,8 @@
             border-radius: 10px;
             box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
         }
-
         h1 { color: #28a745; margin-bottom: 5px; }
-        h3 { color: #555; margin-top: 0; }
-        
         label { font-weight: bold; display: block; margin-top: 15px; text-align: left; margin-left: 5%; }
-
         input {
             width: 90%;
             padding: 10px;
@@ -32,7 +27,6 @@
             border: 1px solid #ccc;
             border-radius: 4px;
         }
-
         .my-button {
             background-color: #28a745;
             color: white;
@@ -44,7 +38,6 @@
             border-radius: 5px;
             margin-top: 20px;
         }
-
         #result-display {
             margin-top: 25px;
             padding: 20px;
@@ -53,27 +46,23 @@
             font-size: 18px;
             text-align: left;
         }
-
-        .highlight { color: #28a745; font-weight: bold; }
     </style>
 </head>
 <body>
 
     <h1>Dividend Strategy Tool</h1>
-    <h3>Investment Planner</h3>
-
     <div class="calc-box">
         <label>Stock Name:</label>
         <input type="text" id="nameInput" placeholder="e.g. MAIN">
 
         <label>Price per Share ($):</label>
-        <input type="number" id="priceInput">
+        <input type="number" id="priceInput" placeholder="Current price">
         
         <label>Yield (%):</label>
-        <input type="number" id="yieldInput">
+        <input type="number" id="yieldInput" placeholder="e.g. 8.5">
         
-        <label>Monthly Goal ($):</label>
-        <input type="number" id="goalInput">
+        <label>Monthly Income Goal ($):</label>
+        <input type="number" id="goalInput" placeholder="e.g. 500">
         
         <button class="my-button" onclick="runCalculation()">Calculate Strategy</button>
 
@@ -98,15 +87,14 @@
             // Math: Find how many shares that is
             var sharesNeeded = totalInvestment / price;
 
-            // Build the message for the screen
-            var message = "To make $" + goal + " a month from " + name + ":<br>";
-            message += "You need to invest: $" + totalInvestment.toFixed(2) + "<br>";
-            message += "Total shares to buy: " + Math.ceil(sharesNeeded);
+            // Build the message
+            var message = "<strong>Strategy for " + name + ":</strong><br>";
+            message += "To earn $" + goal + " a month, you need:<br><br>";
+            message += "Total Investment: $" + totalInvestment.toLocaleString() + "<br>";
+            message += "Total Shares: " + Math.ceil(sharesNeeded);
 
-            // Display it
             document.getElementById("result-display").innerHTML = message;
         }
     </script>
-
 </body>
 </html>
