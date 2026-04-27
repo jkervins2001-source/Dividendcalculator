@@ -1,79 +1,110 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Investment Calculator</title>
+    <title>Dividend Strategy Tool</title>
     <style>
         body {
             background-color: #f4f4f4;
             font-family: Arial, sans-serif;
             text-align: center;
-            margin-top: 50px;
+            margin-top: 30px;
         }
 
         .calc-box {
             background-color: white;
-            border: 2px solid green;
-            width: 350px;
+            border: 2px solid #28a745;
+            width: 450px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 25px;
             border-radius: 10px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
         }
 
-        h1 {
-            color: green;
-        }
+        h1 { color: #28a745; margin-bottom: 5px; }
+        h3 { color: #555; margin-top: 0; }
+        
+        label { font-weight: bold; display: block; margin-top: 15px; text-align: left; margin-left: 5%; }
 
         input {
-            width: 80%;
+            width: 90%;
             padding: 10px;
-            margin: 10px 0px;
+            margin: 5px 0px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
         }
 
         .my-button {
             background-color: #28a745;
             color: white;
-            padding: 10px 20px;
+            padding: 12px;
             border: none;
             cursor: pointer;
             font-size: 16px;
+            width: 95%;
+            border-radius: 5px;
+            margin-top: 20px;
         }
 
         #result-display {
-            margin-top: 20px;
-            font-size: 20px;
-            font-weight: bold;
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #e9f7ef;
+            border-radius: 5px;
+            font-size: 18px;
+            text-align: left;
         }
+
+        .highlight { color: #28a745; font-weight: bold; }
     </style>
 </head>
 <body>
 
-    <h1>Dividend Income Tool</h1>
-    <p>Use this to see your monthly passive income.</p>
+    <h1>Dividend Strategy Tool</h1>
+    <h3>Investment Planner</h3>
 
     <div class="calc-box">
-        <label>Total Shares Owned:</label><br>
-        <input type="number" id="userShares" placeholder="Example: 100">
-        
-        <br><br>
-        
-        <label>Annual Dividend ($):</label><br>
-        <input type="number" id="userPayout" placeholder="Example: 2.50">
-        
-        <br><br>
-        
-        <button class="my-button" onclick="calculateNow()">Calculate Income</button>
+        <label>Stock Name:</label>
+        <input type="text" id="nameInput" placeholder="e.g. MAIN">
 
-        <div id="result-display">Total: $0.00</div>
+        <label>Price per Share ($):</label>
+        <input type="number" id="priceInput">
+        
+        <label>Yield (%):</label>
+        <input type="number" id="yieldInput">
+        
+        <label>Monthly Goal ($):</label>
+        <input type="number" id="goalInput">
+        
+        <button class="my-button" onclick="runCalculation()">Calculate Strategy</button>
+
+        <div id="result-display">
+            Results will appear here.
+        </div>
     </div>
 
     <script>
-        function calculateNow() {
-            var shares = document.getElementById("userShares").value;
-            var payout = document.getElementById("userPayout").value;
+        function runCalculation() {
+            // Get data from the user
+            var name = document.getElementById("nameInput").value;
+            var price = document.getElementById("priceInput").value;
+            var yieldVal = document.getElementById("yieldInput").value;
+            var goal = document.getElementById("goalInput").value;
 
-            var total = (shares * payout) / 12;
+            // Math: Find total needed to reach goal
+            var yearlyGoal = goal * 12;
+            var decimalYield = yieldVal / 100;
+            var totalInvestment = yearlyGoal / decimalYield;
+            
+            // Math: Find how many shares that is
+            var sharesNeeded = totalInvestment / price;
 
-            document.getElementById("result-display").innerHTML = "Monthly Total: $" + total.toFixed(2);
+            // Build the message for the screen
+            var message = "To make $" + goal + " a month from " + name + ":<br>";
+            message += "You need to invest: $" + totalInvestment.toFixed(2) + "<br>";
+            message += "Total shares to buy: " + Math.ceil(sharesNeeded);
+
+            // Display it
+            document.getElementById("result-display").innerHTML = message;
         }
     </script>
 
