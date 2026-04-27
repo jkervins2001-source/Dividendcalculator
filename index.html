@@ -1,51 +1,26 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Dividend Strategy Tool</title>
+    <title>Dividend Roadmap Tool</title>
     <style>
-        body {
-            background-color: #f4f4f4;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin-top: 30px;
-        }
+        body { background-color: #f4f4f4; font-family: Arial, sans-serif; text-align: center; margin-top: 30px; }
         .calc-box {
-            background-color: white;
-            border: 2px solid #28a745;
-            width: 450px;
-            margin: 0 auto;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+            background-color: white; border: 2px solid #28a745; width: 480px;
+            margin: 0 auto; padding: 25px; border-radius: 10px; box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
         }
         h1 { color: #28a745; margin-bottom: 5px; }
         label { font-weight: bold; display: block; margin-top: 15px; text-align: left; margin-left: 5%; }
-        input {
-            width: 90%;
-            padding: 10px;
-            margin: 5px 0px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
+        input { width: 90%; padding: 10px; margin: 5px 0px; border: 1px solid #ccc; border-radius: 4px; }
         .my-button {
-            background-color: #28a745;
-            color: white;
-            padding: 12px;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-            width: 95%;
-            border-radius: 5px;
-            margin-top: 20px;
+            background-color: #28a745; color: white; padding: 12px; border: none;
+            cursor: pointer; font-size: 16px; width: 95%; border-radius: 5px; margin-top: 20px;
         }
         #result-display {
-            margin-top: 25px;
-            padding: 20px;
-            background-color: #e9f7ef;
-            border-radius: 5px;
-            font-size: 18px;
-            text-align: left;
+            margin-top: 25px; padding: 20px; background-color: #e9f7ef;
+            border-radius: 5px; font-size: 17px; text-align: left; line-height: 1.5;
         }
+        .highlight { color: #28a745; font-weight: bold; }
+        hr { border: 0; border-top: 1px solid #eee; margin: 20px 0; }
     </style>
 </head>
 <body>
@@ -56,42 +31,48 @@
         <input type="text" id="nameInput" placeholder="e.g. MAIN">
 
         <label>Price per Share ($):</label>
-        <input type="number" id="priceInput" placeholder="Current price">
+        <input type="number" id="priceInput">
         
         <label>Yield (%):</label>
-        <input type="number" id="yieldInput" placeholder="e.g. 8.5">
+        <input type="number" id="yieldInput">
         
         <label>Monthly Income Goal ($):</label>
-        <input type="number" id="goalInput" placeholder="e.g. 500">
+        <input type="number" id="goalInput">
+
+        <label>How much can you invest per month? ($):</label>
+        <input type="number" id="monthlySavings" placeholder="e.g. 100">
         
-        <button class="my-button" onclick="runCalculation()">Calculate Strategy</button>
+        <button class="my-button" onclick="runCalculation()">Generate My Roadmap</button>
 
         <div id="result-display">
-            Results will appear here.
+            Enter your details to see your financial roadmap.
         </div>
     </div>
 
     <script>
         function runCalculation() {
-            // Get data from the user
             var name = document.getElementById("nameInput").value;
             var price = document.getElementById("priceInput").value;
             var yieldVal = document.getElementById("yieldInput").value;
             var goal = document.getElementById("goalInput").value;
+            var monthlySaved = document.getElementById("monthlySavings").value;
 
-            // Math: Find total needed to reach goal
+          
             var yearlyGoal = goal * 12;
             var decimalYield = yieldVal / 100;
-            var totalInvestment = yearlyGoal / decimalYield;
-            
-            // Math: Find how many shares that is
-            var sharesNeeded = totalInvestment / price;
+            var totalInvestmentNeeded = yearlyGoal / decimalYield;
+            var sharesNeeded = totalInvestmentNeeded / price;
 
-            // Build the message
-            var message = "<strong>Strategy for " + name + ":</strong><br>";
-            message += "To earn $" + goal + " a month, you need:<br><br>";
-            message += "Total Investment: $" + totalInvestment.toLocaleString() + "<br>";
-            message += "Total Shares: " + Math.ceil(sharesNeeded);
+         
+            var totalMonths = totalInvestmentNeeded / monthlySaved;
+            var years = Math.floor(totalMonths / 12);
+            var months = Math.round(totalMonths % 12);
+
+            
+            var message = "<strong>Roadmap for <span class='highlight'>" + name + "</span>:</strong><br><br>";
+            message += "To reach <span class='highlight'>$" + goal + "/month</span>, you need to invest a total of <span class='highlight'>$" + totalInvestmentNeeded.toLocaleString() + "</span>.<br><br>";
+            message += "If you invest <span class='highlight'>$" + monthlySaved + "</span> every month, you will reach your goal in:<br>";
+            message += "<span class='highlight'>" + years + " years and " + months + " months.</span>";
 
             document.getElementById("result-display").innerHTML = message;
         }
